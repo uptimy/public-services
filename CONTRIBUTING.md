@@ -63,6 +63,17 @@ One failing check is enough for a page to say the service is down, so leave out 
 
 A maintainer reviews every change: these targets are called from our servers, and the result is public. We may say no to a check that's reasonable but too heavy, or that a vendor has asked us not to run.
 
+## Releases (maintainers)
+
+```bash
+git checkout master && git pull
+git tag v2 && git push origin v2
+```
+
+The tag publishes a release with `services.json`, every service in one file. Uptimy's sync downloads it from the latest release, every six hours or when run from the admin, validates it again and applies it. It changes nothing when a file is invalid or more than 5 services would disappear. To undo a release, revert the change and release again.
+
+Don't reuse or move a tag.
+
 By contributing you agree your work is licensed under the [Apache 2.0 license](LICENSE).
 
 Vendors: if a check is wrong, too frequent or unwelcome, [open an issue](https://github.com/uptimy/public-services/issues/new/choose) or write to support@upti.my and we'll change or remove it.

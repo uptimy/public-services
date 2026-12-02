@@ -1,0 +1,38 @@
+name: Release
+
+# A version tag (v1, v2, ...) on master publishes a release with the bundle
+# attached. Uptimy's next sync downloads the latest release and applies it, so
+# a tag is what changes production. Only maintainers can push one.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: The tag is on master
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/master
+      - run: npm test
+      - run: npm run validate
+      - run: node scripts/bundle.mjs "$GITHUB_REF_NAME" "$GITHUB_SHA" > services.json
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" services.json
+          else
+            gh release create "$GITHUB_REF_NAME" services.json --verify-tag --latest --generate-notes
+          fi
