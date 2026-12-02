@@ -1,0 +1,74 @@
+{
+  "slug": "upstash",
+  "name": "Upstash",
+  "order": 150,
+  "websiteUrl": "https://upstash.com",
+  "officialStatusUrl": "https://status.upstash.com",
+  "officialStatusLabel": "Upstash's official status page",
+  "domains": [
+    "upstash.io"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "upstash.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://upstash.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "management-api",
+      "label": "Management API",
+      "meaning": "The management API is not answering.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.upstash.com/v2/redis/databases",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "qstash-api",
+      "label": "QStash API",
+      "meaning": "The QStash API is not answering its normal authentication challenge. Scheduled and queued messages are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://qstash.upstash.io/v2/schedules",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "console",
+      "label": "Console",
+      "meaning": "The Upstash console is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://console.upstash.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Upstash's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://upstash.com/docs",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

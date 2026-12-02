@@ -1,0 +1,71 @@
+{
+  "slug": "netlify",
+  "name": "Netlify",
+  "order": 40,
+  "websiteUrl": "https://www.netlify.com",
+  "officialStatusUrl": "https://www.netlifystatus.com",
+  "officialStatusLabel": "Netlify's official status page",
+  "domains": [
+    "netlifystatus.com"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "netlify.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.netlify.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "edge-network",
+      "label": "Edge network (docs.netlify.com)",
+      "meaning": "A site served from Netlify's edge is failing, which points at the hosting network rather than the dashboard.",
+      "check": {
+        "kind": "http",
+        "target": "https://docs.netlify.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "app-dashboard",
+      "label": "App dashboard",
+      "meaning": "The Netlify dashboard is failing. Manual deploys and configuration changes are blocked.",
+      "check": {
+        "kind": "http",
+        "target": "https://app.netlify.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "api",
+      "label": "API",
+      "meaning": "The Netlify API is not answering. CLI deploys and build hooks fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.netlify.com/api/v1/sites",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Netlify's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.netlifystatus.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

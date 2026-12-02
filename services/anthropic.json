@@ -1,0 +1,71 @@
+{
+  "slug": "anthropic",
+  "name": "Anthropic",
+  "order": 200,
+  "websiteUrl": "https://www.anthropic.com",
+  "officialStatusUrl": "https://status.claude.com",
+  "officialStatusLabel": "Anthropic's official status page",
+  "domains": [
+    "claude.com"
+  ],
+  "probes": [
+    {
+      "key": "api",
+      "label": "API",
+      "meaning": "The Anthropic API is not answering with its normal authentication response. Messages requests fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.anthropic.com/v1/models",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "console",
+      "label": "Console",
+      "meaning": "The Anthropic Console is unreachable. API keys and usage dashboards are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://console.anthropic.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Anthropic's developer documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://docs.claude.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "anthropic.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.anthropic.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Anthropic's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://status.claude.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

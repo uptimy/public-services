@@ -1,0 +1,195 @@
+{
+  "slug": "hetzner",
+  "name": "Hetzner",
+  "order": 90,
+  "websiteUrl": "https://www.hetzner.com",
+  "officialStatusUrl": "https://status.hetzner.com",
+  "officialStatusLabel": "Hetzner's official status page",
+  "domains": [
+    "hetzner.cloud",
+    "your-objectstorage.com"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "hetzner.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "cloud-api",
+      "label": "Cloud API",
+      "meaning": "The Hetzner Cloud API is not answering. hcloud, Terraform, and autoscalers fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.hetzner.cloud/v1/servers",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "cloud-console",
+      "label": "Cloud Console",
+      "meaning": "The Cloud Console is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://console.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "dns-console",
+      "label": "DNS Console",
+      "meaning": "Hetzner DNS console is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://dns.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "dc-fsn1",
+      "label": "Falkenstein (FSN1)",
+      "meaning": "Servers in Hetzner's Falkenstein datacenter are unreachable from the public internet. Cloud servers, dedicated servers and load balancers hosted there are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://fsn1-speed.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "dc-nbg1",
+      "label": "Nuremberg (NBG1)",
+      "meaning": "Servers in Hetzner's Nuremberg datacenter are unreachable from the public internet. Cloud servers, dedicated servers and load balancers hosted there are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://nbg1-speed.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "dc-hel1",
+      "label": "Helsinki (HEL1)",
+      "meaning": "Servers in Hetzner's Helsinki datacenter are unreachable from the public internet. Cloud servers, dedicated servers and load balancers hosted there are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://hel1-speed.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "dc-ash",
+      "label": "Ashburn (ASH)",
+      "meaning": "Servers in Hetzner's Ashburn, Virginia datacenter are unreachable from the public internet. Cloud servers, dedicated servers and load balancers hosted there are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://ash-speed.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "dc-hil",
+      "label": "Hillsboro (HIL)",
+      "meaning": "Servers in Hetzner's Hillsboro, Oregon datacenter are unreachable from the public internet. Cloud servers, dedicated servers and load balancers hosted there are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://hil-speed.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "dc-sin",
+      "label": "Singapore (SIN)",
+      "meaning": "Servers in Hetzner's Singapore datacenter are unreachable from the public internet. Cloud servers, dedicated servers and load balancers hosted there are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://sin-speed.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "object-storage-fsn1",
+      "label": "Object Storage Falkenstein",
+      "meaning": "The Falkenstein Object Storage endpoint is not answering. S3-compatible buckets in that location are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://fsn1.your-objectstorage.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "object-storage-nbg1",
+      "label": "Object Storage Nuremberg",
+      "meaning": "The Nuremberg Object Storage endpoint is not answering. S3-compatible buckets in that location are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://nbg1.your-objectstorage.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "object-storage-hel1",
+      "label": "Object Storage Helsinki",
+      "meaning": "The Helsinki Object Storage endpoint is not answering. S3-compatible buckets in that location are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://hel1.your-objectstorage.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Hetzner's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://docs.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "status-page",
+      "label": "Status page",
+      "meaning": "Hetzner's own status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://status.hetzner.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "dns",
+      "label": "DNS",
+      "meaning": "hetzner.com is not resolving.",
+      "check": {
+        "kind": "dns",
+        "target": "hetzner.com",
+        "intervalSeconds": 60
+      }
+    }
+  ]
+}

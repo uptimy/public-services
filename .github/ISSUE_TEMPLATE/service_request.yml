@@ -1,0 +1,29 @@
+name: Suggest a service or a check
+description: A service we don't measure, or a part of one we miss
+labels: [enhancement]
+body:
+  - type: input
+    id: service
+    attributes:
+      label: Service
+      placeholder: DigitalOcean
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should we check?
+      description: The product, region or endpoint, and what breaks for you when it's down.
+    validations:
+      required: true
+  - type: textarea
+    id: endpoint
+    attributes:
+      label: Public endpoint, if you know one
+      description: A URL or hostname that answers without a login, and any documentation for it.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to open a pull request for this

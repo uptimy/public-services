@@ -1,0 +1,81 @@
+{
+  "slug": "slack",
+  "name": "Slack",
+  "order": 210,
+  "websiteUrl": "https://slack.com",
+  "officialStatusUrl": "https://slack-status.com",
+  "officialStatusLabel": "Slack's official status page",
+  "domains": [
+    "slack-status.com"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "slack.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://slack.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "app",
+      "label": "Slack app",
+      "meaning": "The Slack web app is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://app.slack.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "api",
+      "label": "API",
+      "meaning": "The Slack Web API is failing. Incoming webhooks, bots, and alert integrations cannot post.",
+      "check": {
+        "kind": "http",
+        "target": "https://slack.com/api/api.test",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "incoming-webhooks",
+      "label": "Incoming webhooks",
+      "meaning": "The incoming-webhook endpoint is not answering as expected. Alert integrations that post via webhook fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://hooks.slack.com/services/",
+        "intervalSeconds": 120,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "realtime",
+      "label": "Real-time connections",
+      "meaning": "The Slack WebSocket endpoint is not answering. Messages stop arriving live in the apps, and Socket Mode integrations disconnect.",
+      "check": {
+        "kind": "http",
+        "target": "https://wss-primary.slack.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "official-status-api",
+      "label": "Official status API",
+      "meaning": "Slack's status API is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://slack-status.com/api/v2.0.0/current",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    }
+  ]
+}

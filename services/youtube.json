@@ -1,0 +1,68 @@
+{
+  "slug": "youtube",
+  "name": "YouTube",
+  "order": 240,
+  "websiteUrl": "https://www.youtube.com",
+  "officialStatusUrl": "https://x.com/TeamYouTube",
+  "officialStatusLabel": "TeamYouTube on X",
+  "domains": [
+    "www.googleapis.com",
+    "ytimg.com"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "youtube.com is unreachable from our probe regions.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.youtube.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "oembed-api",
+      "label": "oEmbed API",
+      "meaning": "The oEmbed endpoint that powers embedded players and link previews is failing.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DjNQXAC9IVRw&format=json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "data-api",
+      "label": "Data API",
+      "meaning": "The YouTube Data API is not answering its normal missing-key response. Integrations that use the API fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.googleapis.com/youtube/v3/videos?id=jNQXAC9IVRw",
+        "expectedStatusCode": 403,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "thumbnail-cdn",
+      "label": "Thumbnail CDN",
+      "meaning": "Google's image CDN for YouTube is failing. Thumbnails and previews break.",
+      "check": {
+        "kind": "http",
+        "target": "https://i.ytimg.com/vi/jNQXAC9IVRw/default.jpg",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "dns",
+      "label": "DNS",
+      "meaning": "youtube.com is not resolving.",
+      "check": {
+        "kind": "dns",
+        "target": "www.youtube.com",
+        "intervalSeconds": 60
+      }
+    }
+  ]
+}

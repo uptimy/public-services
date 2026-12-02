@@ -1,0 +1,315 @@
+{
+  "slug": "digitalocean",
+  "name": "DigitalOcean",
+  "order": 80,
+  "websiteUrl": "https://www.digitalocean.com",
+  "officialStatusUrl": "https://status.digitalocean.com",
+  "officialStatusLabel": "DigitalOcean's official status page",
+  "domains": [
+    "anchors.atlas.ripe.net",
+    "digitaloceanspaces.com",
+    "do-ai.run"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "digitalocean.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.digitalocean.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "api",
+      "label": "API",
+      "meaning": "The DigitalOcean API is not answering. doctl, Terraform, and autoscaling integrations fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.digitalocean.com/v2/account",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "control-panel",
+      "label": "Control panel",
+      "meaning": "The cloud control panel is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://cloud.digitalocean.com/login",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "DigitalOcean's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://docs.digitalocean.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "network-new-york",
+      "label": "Network · New York",
+      "meaning": "A public measurement server (RIPE Atlas anchor) inside DigitalOcean's New York network is unreachable. Droplets and other servers in that location may be unreachable too.",
+      "check": {
+        "kind": "http",
+        "target": "http://us-nyc-as14061.anchors.atlas.ripe.net/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "network-san-jose",
+      "label": "Network · San Jose",
+      "meaning": "A public measurement server (RIPE Atlas anchor) inside DigitalOcean's San Jose network is unreachable. Droplets and other servers in that location may be unreachable too.",
+      "check": {
+        "kind": "http",
+        "target": "http://us-sjc-as14061.anchors.atlas.ripe.net/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "network-toronto",
+      "label": "Network · Toronto",
+      "meaning": "A public measurement server (RIPE Atlas anchor) inside DigitalOcean's Toronto network is unreachable. Droplets and other servers in that location may be unreachable too.",
+      "check": {
+        "kind": "http",
+        "target": "http://ca-tor-as14061.anchors.atlas.ripe.net/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "network-london",
+      "label": "Network · London",
+      "meaning": "A public measurement server (RIPE Atlas anchor) inside DigitalOcean's London network is unreachable. Droplets and other servers in that location may be unreachable too.",
+      "check": {
+        "kind": "http",
+        "target": "http://uk-lon-as14061.anchors.atlas.ripe.net/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "network-amsterdam",
+      "label": "Network · Amsterdam",
+      "meaning": "A public measurement server (RIPE Atlas anchor) inside DigitalOcean's Amsterdam network is unreachable. Droplets and other servers in that location may be unreachable too.",
+      "check": {
+        "kind": "http",
+        "target": "http://nl-ams-as14061.anchors.atlas.ripe.net/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "network-frankfurt",
+      "label": "Network · Frankfurt",
+      "meaning": "A public measurement server (RIPE Atlas anchor) inside DigitalOcean's Frankfurt network is unreachable. Droplets and other servers in that location may be unreachable too.",
+      "check": {
+        "kind": "http",
+        "target": "http://de-fra-as14061.anchors.atlas.ripe.net/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "network-bangalore",
+      "label": "Network · Bangalore",
+      "meaning": "A public measurement server (RIPE Atlas anchor) inside DigitalOcean's Bangalore network is unreachable. Droplets and other servers in that location may be unreachable too.",
+      "check": {
+        "kind": "http",
+        "target": "http://in-blr-as14061.anchors.atlas.ripe.net/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "network-singapore",
+      "label": "Network · Singapore",
+      "meaning": "A public measurement server (RIPE Atlas anchor) inside DigitalOcean's Singapore network is unreachable. Droplets and other servers in that location may be unreachable too.",
+      "check": {
+        "kind": "http",
+        "target": "http://sg-sin-as14061.anchors.atlas.ripe.net/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces",
+      "label": "Spaces · New York (NYC3)",
+      "meaning": "The Spaces object storage endpoint in nyc3 is not answering. Buckets and CDN-backed assets in that region are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://nyc3.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-sfo2",
+      "label": "Spaces · San Francisco (SFO2)",
+      "meaning": "The Spaces object storage endpoint in SFO2 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://sfo2.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-sfo3",
+      "label": "Spaces · San Francisco (SFO3)",
+      "meaning": "The Spaces object storage endpoint in SFO3 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://sfo3.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-tor1",
+      "label": "Spaces · Toronto (TOR1)",
+      "meaning": "The Spaces object storage endpoint in TOR1 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://tor1.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-atl1",
+      "label": "Spaces · Atlanta (ATL1)",
+      "meaning": "The Spaces object storage endpoint in ATL1 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://atl1.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-ric1",
+      "label": "Spaces · Richmond (RIC1)",
+      "meaning": "The Spaces object storage endpoint in RIC1 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://ric1.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-ams3",
+      "label": "Spaces · Amsterdam (AMS3)",
+      "meaning": "The Spaces object storage endpoint in AMS3 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://ams3.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-lon1",
+      "label": "Spaces · London (LON1)",
+      "meaning": "The Spaces object storage endpoint in LON1 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://lon1.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-fra1",
+      "label": "Spaces · Frankfurt (FRA1)",
+      "meaning": "The Spaces object storage endpoint in FRA1 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://fra1.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-blr1",
+      "label": "Spaces · Bangalore (BLR1)",
+      "meaning": "The Spaces object storage endpoint in BLR1 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://blr1.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-sgp1",
+      "label": "Spaces · Singapore (SGP1)",
+      "meaning": "The Spaces object storage endpoint in SGP1 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://sgp1.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "spaces-syd1",
+      "label": "Spaces · Sydney (SYD1)",
+      "meaning": "The Spaces object storage endpoint in SYD1 is not answering. Buckets and files served from that region are unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://syd1.digitaloceanspaces.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "container-registry",
+      "label": "Container Registry",
+      "meaning": "The container registry is not answering its normal authentication challenge. Image pushes, pulls and App Platform or Kubernetes deploys that use it fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://registry.digitalocean.com/v2/",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "inference",
+      "label": "Serverless Inference",
+      "meaning": "The serverless inference API is not answering. Applications calling hosted models fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://inference.do-ai.run/v1/models",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "DigitalOcean's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://status.digitalocean.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

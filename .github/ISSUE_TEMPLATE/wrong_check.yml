@@ -1,0 +1,29 @@
+name: A check is wrong
+description: It said down when it wasn't, missed an outage, or shouldn't run
+labels: [bug]
+body:
+  - type: input
+    id: service
+    attributes:
+      label: Service and check
+      placeholder: Hetzner, Object Storage Nuremberg
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong?
+      description: What we showed, what was true, and when (with the time zone).
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link
+      description: The vendor's incident or anything that shows it.
+  - type: checkboxes
+    id: vendor
+    attributes:
+      label: Vendor
+      options:
+        - label: I work for this service

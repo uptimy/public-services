@@ -1,0 +1,94 @@
+{
+  "slug": "docker-hub",
+  "name": "Docker Hub",
+  "order": 120,
+  "websiteUrl": "https://hub.docker.com",
+  "officialStatusUrl": "https://www.dockerstatus.com",
+  "officialStatusLabel": "Docker's official status page",
+  "domains": [
+    "docker.io",
+    "dockerstatus.com"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "hub.docker.com is unreachable. Browsing images is affected; pulls may still work.",
+      "check": {
+        "kind": "http",
+        "target": "https://hub.docker.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "hub-api",
+      "label": "Hub API",
+      "meaning": "The Docker Hub API is failing. Tag listings and automated tooling break.",
+      "check": {
+        "kind": "http",
+        "target": "https://hub.docker.com/v2/repositories/library/alpine/tags?page_size=1",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "registry",
+      "label": "Registry",
+      "meaning": "The image registry is not answering with its normal authentication challenge. docker pull fails.",
+      "check": {
+        "kind": "http",
+        "target": "https://registry-1.docker.io/v2/",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "auth-service",
+      "label": "Auth service",
+      "meaning": "Anonymous pull tokens cannot be issued. Pulls fail even if the registry itself is up.",
+      "check": {
+        "kind": "http",
+        "target": "https://auth.docker.io/token?service=registry.docker.io&scope=repository:library/alpine:pull",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "engine-downloads",
+      "label": "Docker Engine downloads",
+      "meaning": "download.docker.com is failing. Installing or updating Docker Engine and Compose from its package repositories breaks.",
+      "check": {
+        "kind": "http",
+        "target": "https://download.docker.com/linux/ubuntu/gpg",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Docker's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://docs.docker.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Docker's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.dockerstatus.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

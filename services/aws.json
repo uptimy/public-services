@@ -1,0 +1,448 @@
+{
+  "slug": "aws",
+  "name": "AWS",
+  "order": 15,
+  "websiteUrl": "https://aws.amazon.com",
+  "officialStatusUrl": "https://health.aws.amazon.com/health/status",
+  "officialStatusLabel": "AWS Health Dashboard",
+  "domains": [
+    "amazonaws.com",
+    "ecr.aws"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "aws.amazon.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://aws.amazon.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "console",
+      "label": "Management Console",
+      "meaning": "The AWS Management Console is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://console.aws.amazon.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "region-us-east-1",
+      "label": "US East (N. Virginia) · us-east-1",
+      "meaning": "The EC2 API in us-east-1 is not answering. Workloads in US East (N. Virginia) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.us-east-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-us-east-2",
+      "label": "US East (Ohio) · us-east-2",
+      "meaning": "The EC2 API in us-east-2 is not answering. Workloads in US East (Ohio) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.us-east-2.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-us-west-2",
+      "label": "US West (Oregon) · us-west-2",
+      "meaning": "The EC2 API in us-west-2 is not answering. Workloads in US West (Oregon) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.us-west-2.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-ca-central-1",
+      "label": "Canada (Central) · ca-central-1",
+      "meaning": "The EC2 API in ca-central-1 is not answering. Workloads in Canada (Central) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.ca-central-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-sa-east-1",
+      "label": "South America (São Paulo) · sa-east-1",
+      "meaning": "The EC2 API in sa-east-1 is not answering. Workloads in South America (São Paulo) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.sa-east-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-eu-west-1",
+      "label": "Europe (Ireland) · eu-west-1",
+      "meaning": "The EC2 API in eu-west-1 is not answering. Workloads in Europe (Ireland) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.eu-west-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-eu-west-2",
+      "label": "Europe (London) · eu-west-2",
+      "meaning": "The EC2 API in eu-west-2 is not answering. Workloads in Europe (London) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.eu-west-2.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-eu-central-1",
+      "label": "Europe (Frankfurt) · eu-central-1",
+      "meaning": "The EC2 API in eu-central-1 is not answering. Workloads in Europe (Frankfurt) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.eu-central-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-eu-north-1",
+      "label": "Europe (Stockholm) · eu-north-1",
+      "meaning": "The EC2 API in eu-north-1 is not answering. Workloads in Europe (Stockholm) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.eu-north-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-ap-south-1",
+      "label": "Asia Pacific (Mumbai) · ap-south-1",
+      "meaning": "The EC2 API in ap-south-1 is not answering. Workloads in Asia Pacific (Mumbai) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.ap-south-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-ap-southeast-1",
+      "label": "Asia Pacific (Singapore) · ap-southeast-1",
+      "meaning": "The EC2 API in ap-southeast-1 is not answering. Workloads in Asia Pacific (Singapore) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.ap-southeast-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-ap-southeast-2",
+      "label": "Asia Pacific (Sydney) · ap-southeast-2",
+      "meaning": "The EC2 API in ap-southeast-2 is not answering. Workloads in Asia Pacific (Sydney) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.ap-southeast-2.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "region-ap-northeast-1",
+      "label": "Asia Pacific (Tokyo) · ap-northeast-1",
+      "meaning": "The EC2 API in ap-northeast-1 is not answering. Workloads in Asia Pacific (Tokyo) cannot be launched, scaled or managed, and the region itself may be impaired.",
+      "check": {
+        "kind": "http",
+        "target": "https://ec2.ap-northeast-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "s3-us-east-1",
+      "label": "S3 · N. Virginia (us-east-1)",
+      "meaning": "The S3 endpoint in us-east-1 is not answering. Object storage requests fail, and so does everything built on it.",
+      "check": {
+        "kind": "http",
+        "target": "https://s3.us-east-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "dynamodb-us-east-1",
+      "label": "DynamoDB · N. Virginia (us-east-1)",
+      "meaning": "The DynamoDB endpoint in us-east-1 is not answering. Reads and writes to tables in the region fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://dynamodb.us-east-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "lambda-us-east-1",
+      "label": "Lambda · N. Virginia (us-east-1)",
+      "meaning": "The Lambda endpoint in us-east-1 is not answering. Functions in the region cannot be invoked or managed.",
+      "check": {
+        "kind": "http",
+        "target": "https://lambda.us-east-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "sqs-us-east-1",
+      "label": "SQS · N. Virginia (us-east-1)",
+      "meaning": "The SQS endpoint in us-east-1 is not answering. Messages cannot be sent to or read from queues in the region.",
+      "check": {
+        "kind": "http",
+        "target": "https://sqs.us-east-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "s3-us-west-2",
+      "label": "S3 · Oregon (us-west-2)",
+      "meaning": "The S3 endpoint in us-west-2 is not answering. Object storage requests fail, and so does everything built on it.",
+      "check": {
+        "kind": "http",
+        "target": "https://s3.us-west-2.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "dynamodb-us-west-2",
+      "label": "DynamoDB · Oregon (us-west-2)",
+      "meaning": "The DynamoDB endpoint in us-west-2 is not answering. Reads and writes to tables in the region fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://dynamodb.us-west-2.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "lambda-us-west-2",
+      "label": "Lambda · Oregon (us-west-2)",
+      "meaning": "The Lambda endpoint in us-west-2 is not answering. Functions in the region cannot be invoked or managed.",
+      "check": {
+        "kind": "http",
+        "target": "https://lambda.us-west-2.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "sqs-us-west-2",
+      "label": "SQS · Oregon (us-west-2)",
+      "meaning": "The SQS endpoint in us-west-2 is not answering. Messages cannot be sent to or read from queues in the region.",
+      "check": {
+        "kind": "http",
+        "target": "https://sqs.us-west-2.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "s3-eu-west-1",
+      "label": "S3 · Ireland (eu-west-1)",
+      "meaning": "The S3 endpoint in eu-west-1 is not answering. Object storage requests fail, and so does everything built on it.",
+      "check": {
+        "kind": "http",
+        "target": "https://s3.eu-west-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "dynamodb-eu-west-1",
+      "label": "DynamoDB · Ireland (eu-west-1)",
+      "meaning": "The DynamoDB endpoint in eu-west-1 is not answering. Reads and writes to tables in the region fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://dynamodb.eu-west-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "lambda-eu-west-1",
+      "label": "Lambda · Ireland (eu-west-1)",
+      "meaning": "The Lambda endpoint in eu-west-1 is not answering. Functions in the region cannot be invoked or managed.",
+      "check": {
+        "kind": "http",
+        "target": "https://lambda.eu-west-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "sqs-eu-west-1",
+      "label": "SQS · Ireland (eu-west-1)",
+      "meaning": "The SQS endpoint in eu-west-1 is not answering. Messages cannot be sent to or read from queues in the region.",
+      "check": {
+        "kind": "http",
+        "target": "https://sqs.eu-west-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "s3-eu-central-1",
+      "label": "S3 · Frankfurt (eu-central-1)",
+      "meaning": "The S3 endpoint in eu-central-1 is not answering. Object storage requests fail, and so does everything built on it.",
+      "check": {
+        "kind": "http",
+        "target": "https://s3.eu-central-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "dynamodb-eu-central-1",
+      "label": "DynamoDB · Frankfurt (eu-central-1)",
+      "meaning": "The DynamoDB endpoint in eu-central-1 is not answering. Reads and writes to tables in the region fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://dynamodb.eu-central-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "lambda-eu-central-1",
+      "label": "Lambda · Frankfurt (eu-central-1)",
+      "meaning": "The Lambda endpoint in eu-central-1 is not answering. Functions in the region cannot be invoked or managed.",
+      "check": {
+        "kind": "http",
+        "target": "https://lambda.eu-central-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "sqs-eu-central-1",
+      "label": "SQS · Frankfurt (eu-central-1)",
+      "meaning": "The SQS endpoint in eu-central-1 is not answering. Messages cannot be sent to or read from queues in the region.",
+      "check": {
+        "kind": "http",
+        "target": "https://sqs.eu-central-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "bedrock-us-east-1",
+      "label": "Bedrock · N. Virginia (us-east-1)",
+      "meaning": "The Bedrock runtime in us-east-1 is not answering. Calls to foundation models in the region fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://bedrock-runtime.us-east-1.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "iam",
+      "label": "IAM",
+      "meaning": "The IAM API is not answering. Roles, users and policies cannot be managed.",
+      "check": {
+        "kind": "http",
+        "target": "https://iam.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "route-53",
+      "label": "Route 53 (API)",
+      "meaning": "The Route 53 API is not answering. DNS records cannot be changed; existing records keep resolving.",
+      "check": {
+        "kind": "http",
+        "target": "https://route53.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "cloudfront-api",
+      "label": "CloudFront (API)",
+      "meaning": "The CloudFront API is not answering. Distributions cannot be changed or invalidated; cached content keeps being served.",
+      "check": {
+        "kind": "http",
+        "target": "https://cloudfront.amazonaws.com/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "ecr-public",
+      "label": "ECR Public",
+      "meaning": "The public container registry is not answering its normal authentication challenge. Image pulls from public.ecr.aws fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://public.ecr.aws/v2/",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "AWS documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://docs.aws.amazon.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "status-page",
+      "label": "Health Dashboard",
+      "meaning": "The AWS Health Dashboard itself is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://health.aws.amazon.com/health/status",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "dns",
+      "label": "DNS",
+      "meaning": "amazonaws.com is not resolving. Every AWS API endpoint depends on it.",
+      "check": {
+        "kind": "dns",
+        "target": "amazonaws.com",
+        "intervalSeconds": 60
+      }
+    }
+  ]
+}

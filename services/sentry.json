@@ -1,0 +1,81 @@
+{
+  "slug": "sentry",
+  "name": "Sentry",
+  "order": 230,
+  "websiteUrl": "https://sentry.io",
+  "officialStatusUrl": "https://status.sentry.io",
+  "officialStatusLabel": "Sentry's official status page",
+  "domains": [
+    "sentry-cdn.com"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "sentry.io is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://sentry.io/welcome/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "api",
+      "label": "API",
+      "meaning": "The Sentry API root is not answering. The UI and integrations depend on it.",
+      "check": {
+        "kind": "http",
+        "target": "https://sentry.io/api/0/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "event-ingestion",
+      "label": "Event ingestion",
+      "meaning": "The event ingestion endpoint is not answering. SDKs cannot deliver errors and traces.",
+      "check": {
+        "kind": "http",
+        "target": "https://o1.ingest.sentry.io/api/1/envelope/",
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "browser-sdk-cdn",
+      "label": "Browser SDK CDN",
+      "meaning": "The CDN that serves the browser SDK is failing. Sites that load Sentry from it stop reporting errors.",
+      "check": {
+        "kind": "http",
+        "target": "https://browser.sentry-cdn.com/8.0.0/bundle.min.js",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Sentry's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://docs.sentry.io/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Sentry's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://status.sentry.io/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

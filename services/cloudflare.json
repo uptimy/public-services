@@ -1,0 +1,131 @@
+{
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "order": 20,
+  "websiteUrl": "https://www.cloudflare.com",
+  "officialStatusUrl": "https://www.cloudflarestatus.com",
+  "officialStatusLabel": "Cloudflare's official status page",
+  "domains": [
+    "cloudflare-dns.com",
+    "cloudflarestatus.com",
+    "welcome.developers.workers.dev"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "cloudflare.com is unreachable. Often the first public sign of a wider edge problem.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.cloudflare.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "edge-network",
+      "label": "Edge network",
+      "meaning": "The Cloudflare edge itself is not serving. Sites behind Cloudflare return errors regardless of their origin.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.cloudflare.com/cdn-cgi/trace",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "api",
+      "label": "API",
+      "meaning": "The Cloudflare API is not answering. Dashboard changes, Terraform runs, and Wrangler deploys fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.cloudflare.com/client/v4/ips",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "workers",
+      "label": "Workers",
+      "meaning": "A Cloudflare-hosted Workers endpoint is failing. Workers deployments may be affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://welcome.developers.workers.dev/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "pages",
+      "label": "Pages (developers.cloudflare.com)",
+      "meaning": "A site served by Cloudflare Pages is failing.",
+      "check": {
+        "kind": "http",
+        "target": "https://developers.cloudflare.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "1-1-1-1-dns-over-https",
+      "label": "1.1.1.1 DNS over HTTPS",
+      "meaning": "The public resolver is failing. Devices and networks configured to use 1.1.1.1 lose name resolution.",
+      "check": {
+        "kind": "http",
+        "target": "https://cloudflare-dns.com/dns-query?name=example.com&type=A",
+        "expectedStatusCode": 200,
+        "headers": {
+          "Accept": "application/dns-json"
+        },
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "turnstile",
+      "label": "Turnstile",
+      "meaning": "The Turnstile script is not loading. Forms and sign-ins protected by it cannot be completed.",
+      "check": {
+        "kind": "http",
+        "target": "https://challenges.cloudflare.com/turnstile/v0/api.js",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "cdnjs",
+      "label": "cdnjs",
+      "meaning": "Scripts and styles served from cdnjs.cloudflare.com are unavailable. Sites that load libraries from it break.",
+      "check": {
+        "kind": "http",
+        "target": "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "container-registry",
+      "label": "Container registry",
+      "meaning": "The Cloudflare container registry is not answering its normal authentication challenge. Containers cannot be pushed or deployed.",
+      "check": {
+        "kind": "http",
+        "target": "https://registry.cloudflare.com/v2/",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Cloudflare's status page is itself unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.cloudflarestatus.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

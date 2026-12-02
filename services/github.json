@@ -1,0 +1,183 @@
+{
+  "slug": "github",
+  "name": "GitHub",
+  "order": 10,
+  "websiteUrl": "https://github.com",
+  "officialStatusUrl": "https://www.githubstatus.com",
+  "officialStatusLabel": "GitHub's official status page",
+  "domains": [
+    "ghcr.io",
+    "githubcopilot.com",
+    "githubstatus.com",
+    "githubusercontent.com"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "github.com itself is unreachable or erroring. Browsing repositories and reviewing pull requests is affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://github.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "git-operations",
+      "label": "Git Operations",
+      "meaning": "The Git smart-HTTP handshake fails. git clone, fetch, and push over HTTPS are broken.",
+      "check": {
+        "kind": "http",
+        "target": "https://github.com/octocat/Hello-World.git/info/refs?service=git-upload-pack",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "rest-api",
+      "label": "API Requests",
+      "meaning": "A real REST API call fails. CLI tools, integrations, Dependabot, and anything using the API break.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.github.com/repos/octocat/Hello-World",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "issues",
+      "label": "Issues",
+      "meaning": "Issue pages are not loading.",
+      "check": {
+        "kind": "http",
+        "target": "https://github.com/octocat/Hello-World/issues",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pull-requests",
+      "label": "Pull Requests",
+      "meaning": "Pull request pages are not loading. Code review is blocked.",
+      "check": {
+        "kind": "http",
+        "target": "https://github.com/octocat/Hello-World/pulls",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "packages",
+      "label": "Packages",
+      "meaning": "The GitHub Container Registry is not answering its normal authentication challenge. docker pull from ghcr.io fails.",
+      "check": {
+        "kind": "http",
+        "target": "https://ghcr.io/v2/",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "pages",
+      "label": "Pages",
+      "meaning": "GitHub Pages hosting is unreachable. Project and documentation sites hosted on Pages are down.",
+      "check": {
+        "kind": "http",
+        "target": "https://pages.github.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "raw-content",
+      "label": "Raw content",
+      "meaning": "raw.githubusercontent.com is failing. Install scripts, CI, and tools that fetch files directly break.",
+      "check": {
+        "kind": "http",
+        "target": "https://raw.githubusercontent.com/octocat/Hello-World/master/README",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "actions-runners",
+      "label": "Actions (runner service)",
+      "meaning": "The service that hands jobs to GitHub Actions runners is failing. Workflow runs may queue or not start.",
+      "check": {
+        "kind": "http",
+        "target": "https://broker.actions.githubusercontent.com/health",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "actions-oidc",
+      "label": "Actions (OIDC sign-in)",
+      "meaning": "The GitHub Actions OIDC issuer is not answering. Workflows that sign in to cloud providers without stored secrets fail to deploy.",
+      "check": {
+        "kind": "http",
+        "target": "https://token.actions.githubusercontent.com/.well-known/openid-configuration",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "copilot",
+      "label": "Copilot",
+      "meaning": "The Copilot API is not answering. Completions, chat and the coding agent stop working.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.githubcopilot.com/_ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "source-downloads",
+      "label": "Source downloads",
+      "meaning": "Archive downloads from codeload.github.com fail. Package managers, Actions and install scripts that fetch repositories as archives break.",
+      "check": {
+        "kind": "http",
+        "target": "https://codeload.github.com/octocat/Hello-World/tar.gz/refs/heads/master",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "git-ssh",
+      "label": "Git over SSH",
+      "meaning": "github.com is not accepting SSH connections. git clone, fetch and push over SSH fail.",
+      "check": {
+        "kind": "tcp",
+        "target": "github.com",
+        "port": 22,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "GitHub's Statuspage-hosted status feed is unreachable. Rare, but it means you cannot rely on the official page either.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.githubstatus.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "dns",
+      "label": "DNS",
+      "meaning": "github.com is not resolving. Every GitHub service is unreachable by name.",
+      "check": {
+        "kind": "dns",
+        "target": "github.com",
+        "intervalSeconds": 60
+      }
+    }
+  ]
+}

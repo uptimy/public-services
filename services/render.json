@@ -1,0 +1,123 @@
+{
+  "slug": "render",
+  "name": "Render",
+  "order": 60,
+  "websiteUrl": "https://render.com",
+  "officialStatusUrl": "https://status.render.com",
+  "officialStatusLabel": "Render's official status page",
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "render.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://render.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "api",
+      "label": "API",
+      "meaning": "The Render API is not answering. Deploy hooks, the CLI, and Blueprint syncs fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.render.com/v1/services",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "meaning": "The Render dashboard is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://dashboard.render.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "ssh-oregon",
+      "label": "SSH gateway · Oregon",
+      "meaning": "The SSH gateway of the Oregon region is not accepting connections. Shell access to services there fails, and the region itself may be impaired.",
+      "check": {
+        "kind": "tcp",
+        "target": "ssh.oregon.render.com",
+        "port": 22,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "ssh-ohio",
+      "label": "SSH gateway · Ohio",
+      "meaning": "The SSH gateway of the Ohio region is not accepting connections. Shell access to services there fails, and the region itself may be impaired.",
+      "check": {
+        "kind": "tcp",
+        "target": "ssh.ohio.render.com",
+        "port": 22,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "ssh-virginia",
+      "label": "SSH gateway · Virginia",
+      "meaning": "The SSH gateway of the Virginia region is not accepting connections. Shell access to services there fails, and the region itself may be impaired.",
+      "check": {
+        "kind": "tcp",
+        "target": "ssh.virginia.render.com",
+        "port": 22,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "ssh-frankfurt",
+      "label": "SSH gateway · Frankfurt",
+      "meaning": "The SSH gateway of the Frankfurt region is not accepting connections. Shell access to services there fails, and the region itself may be impaired.",
+      "check": {
+        "kind": "tcp",
+        "target": "ssh.frankfurt.render.com",
+        "port": 22,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "ssh-singapore",
+      "label": "SSH gateway · Singapore",
+      "meaning": "The SSH gateway of the Singapore region is not accepting connections. Shell access to services there fails, and the region itself may be impaired.",
+      "check": {
+        "kind": "tcp",
+        "target": "ssh.singapore.render.com",
+        "port": 22,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Render's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://render.com/docs",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Render's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://status.render.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

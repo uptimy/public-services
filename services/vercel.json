@@ -1,0 +1,86 @@
+{
+  "slug": "vercel",
+  "name": "Vercel",
+  "order": 30,
+  "websiteUrl": "https://vercel.com",
+  "officialStatusUrl": "https://www.vercel-status.com",
+  "officialStatusLabel": "Vercel's official status page",
+  "domains": [
+    "nextjs.org",
+    "vercel-status.com"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "vercel.com is unreachable. The dashboard is likely affected too.",
+      "check": {
+        "kind": "http",
+        "target": "https://vercel.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "api",
+      "label": "API",
+      "meaning": "The Vercel API is not responding normally. CLI deploys and integrations fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.vercel.com/v2/user",
+        "expectedStatusCode": 403,
+        "intervalSeconds": 120,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "meaning": "The Vercel dashboard is unreachable. Manual deploys and configuration changes are blocked.",
+      "check": {
+        "kind": "http",
+        "target": "https://vercel.com/login",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Vercel's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://vercel.com/docs",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "edge-network-nextjs-org",
+      "label": "Edge network (nextjs.org)",
+      "meaning": "A high-traffic site served from Vercel's edge is failing, which points at the hosting network rather than the dashboard.",
+      "check": {
+        "kind": "http",
+        "target": "https://nextjs.org/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Vercel's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.vercel-status.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

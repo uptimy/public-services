@@ -1,0 +1,75 @@
+{
+  "slug": "resend",
+  "name": "Resend",
+  "order": 180,
+  "websiteUrl": "https://resend.com",
+  "officialStatusUrl": "https://resend-status.com",
+  "officialStatusLabel": "Resend's official status page",
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "resend.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://resend.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "api",
+      "label": "General API",
+      "meaning": "The Resend API is not answering with its normal authentication response. Sends fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.resend.com/emails",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "smtp",
+      "label": "SMTP",
+      "meaning": "The SMTP endpoint is not accepting connections. Apps sending through SMTP instead of the API fail.",
+      "check": {
+        "kind": "tcp",
+        "target": "smtp.resend.com",
+        "port": 465,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "meaning": "The Resend dashboard is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://resend.com/login",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Resend's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://resend.com/docs",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "dns",
+      "label": "DNS",
+      "meaning": "The API hostname is not resolving.",
+      "check": {
+        "kind": "dns",
+        "target": "api.resend.com",
+        "intervalSeconds": 60
+      }
+    }
+  ]
+}

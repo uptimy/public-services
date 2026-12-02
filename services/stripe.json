@@ -1,0 +1,87 @@
+{
+  "slug": "stripe",
+  "name": "Stripe",
+  "order": 160,
+  "websiteUrl": "https://stripe.com",
+  "officialStatusUrl": "https://status.stripe.com",
+  "officialStatusLabel": "Stripe's official status page",
+  "probes": [
+    {
+      "key": "api",
+      "label": "API",
+      "meaning": "The Stripe API is not answering with its normal authentication response. Payments, refunds, and subscription changes fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.stripe.com/v1/charges",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "files-api",
+      "label": "Files API",
+      "meaning": "The Stripe Files API is not answering its normal authentication challenge. Dispute evidence and file uploads fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://files.stripe.com/v1/files",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "stripe-js",
+      "label": "Stripe.js",
+      "meaning": "Stripe.js cannot be loaded. Checkout and Elements forms will not render, even if the API is healthy.",
+      "check": {
+        "kind": "http",
+        "target": "https://js.stripe.com/v3/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "checkout",
+      "label": "Checkout",
+      "meaning": "Stripe Checkout is unreachable. Hosted payment pages will not load.",
+      "check": {
+        "kind": "http",
+        "target": "https://checkout.stripe.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "meaning": "The Stripe Dashboard is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://dashboard.stripe.com/login",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Stripe's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://docs.stripe.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "stripe.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://stripe.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    }
+  ]
+}

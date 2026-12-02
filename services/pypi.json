@@ -1,0 +1,93 @@
+{
+  "slug": "pypi",
+  "name": "PyPI",
+  "order": 110,
+  "websiteUrl": "https://pypi.org",
+  "officialStatusUrl": "https://status.python.org",
+  "officialStatusLabel": "Python infrastructure status page",
+  "domains": [
+    "python.org",
+    "pythonhosted.org"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "pypi.org is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://pypi.org/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "simple-index",
+      "label": "Simple index",
+      "meaning": "The Simple API that installers use for resolution is failing. pip and uv cannot resolve packages.",
+      "check": {
+        "kind": "http",
+        "target": "https://pypi.org/simple/pip/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "json-api",
+      "label": "JSON API",
+      "meaning": "The PyPI JSON API is failing. Tools that read package metadata break.",
+      "check": {
+        "kind": "http",
+        "target": "https://pypi.org/pypi/requests/json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "file-cdn",
+      "label": "File CDN",
+      "meaning": "The package file CDN is unreachable. Resolution may work while downloads fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://files.pythonhosted.org/",
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "uploads",
+      "label": "Package uploads",
+      "meaning": "The upload endpoint is not answering. Publishing releases with twine or CI fails.",
+      "check": {
+        "kind": "http",
+        "target": "https://upload.pypi.org/legacy/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "docs",
+      "label": "docs.python.org",
+      "meaning": "The Python documentation site is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://docs.python.org/3/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "The Python infrastructure status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://status.python.org/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

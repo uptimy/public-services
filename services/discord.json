@@ -1,0 +1,61 @@
+{
+  "slug": "discord",
+  "name": "Discord",
+  "order": 220,
+  "websiteUrl": "https://discord.com",
+  "officialStatusUrl": "https://discordstatus.com",
+  "officialStatusLabel": "Discord's official status page",
+  "domains": [
+    "discordapp.com",
+    "discordstatus.com"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "discord.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://discord.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "api-gateway-discovery",
+      "label": "API gateway discovery",
+      "meaning": "The Discord API is failing. Bots cannot connect and webhooks cannot deliver.",
+      "check": {
+        "kind": "http",
+        "target": "https://discord.com/api/v10/gateway",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "media-cdn",
+      "label": "Media CDN",
+      "meaning": "Discord's media CDN is failing. Avatars, attachments, and embeds do not load.",
+      "check": {
+        "kind": "http",
+        "target": "https://cdn.discordapp.com/embed/avatars/0.png",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Discord's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://discordstatus.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "openai",
+  "name": "OpenAI",
+  "order": 190,
+  "websiteUrl": "https://openai.com",
+  "officialStatusUrl": "https://status.openai.com",
+  "officialStatusLabel": "OpenAI's official status page",
+  "probes": [
+    {
+      "key": "api",
+      "label": "API",
+      "meaning": "The OpenAI API is not answering with its normal authentication response. Completions and embeddings fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.openai.com/v1/models",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "developer-platform",
+      "label": "Developer platform",
+      "meaning": "platform.openai.com is unreachable. API keys and usage dashboards are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://platform.openai.com/",
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "sign-in",
+      "label": "Sign-in",
+      "meaning": "The OpenAI sign-in service is not answering. Logging in to ChatGPT and the developer platform fails.",
+      "check": {
+        "kind": "http",
+        "target": "https://auth.openai.com/.well-known/openid-configuration",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "api-eu",
+      "label": "API (EU data residency)",
+      "meaning": "The EU data residency API endpoint is not answering. Projects pinned to Europe cannot call models.",
+      "check": {
+        "kind": "http",
+        "target": "https://eu.api.openai.com/v1/models",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "API documentation",
+      "meaning": "platform.openai.com/docs is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://platform.openai.com/docs",
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "dns",
+      "label": "DNS",
+      "meaning": "The API hostname is not resolving.",
+      "check": {
+        "kind": "dns",
+        "target": "api.openai.com",
+        "intervalSeconds": 60
+      }
+    }
+  ]
+}

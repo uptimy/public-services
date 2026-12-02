@@ -1,0 +1,178 @@
+{
+  "slug": "supabase",
+  "name": "Supabase",
+  "order": 130,
+  "websiteUrl": "https://supabase.com",
+  "officialStatusUrl": "https://status.supabase.com",
+  "officialStatusLabel": "Supabase's official status page",
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "supabase.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://supabase.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "management-api",
+      "label": "Management API",
+      "meaning": "The management API is not answering. The dashboard and CLI cannot manage projects.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.supabase.com/v1/projects",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "meaning": "The Supabase dashboard is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://supabase.com/dashboard/sign-in",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pooler-us-east-1",
+      "label": "Database pooler · N. Virginia (us-east-1)",
+      "meaning": "The shared database pooler in us-east-1 is not accepting connections. Applications that reach their Supabase database through it cannot connect.",
+      "check": {
+        "kind": "tcp",
+        "target": "aws-0-us-east-1.pooler.supabase.com",
+        "port": 6543,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pooler-us-west-1",
+      "label": "Database pooler · N. California (us-west-1)",
+      "meaning": "The shared database pooler in us-west-1 is not accepting connections. Applications that reach their Supabase database through it cannot connect.",
+      "check": {
+        "kind": "tcp",
+        "target": "aws-0-us-west-1.pooler.supabase.com",
+        "port": 6543,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pooler-us-west-2",
+      "label": "Database pooler · Oregon (us-west-2)",
+      "meaning": "The shared database pooler in us-west-2 is not accepting connections. Applications that reach their Supabase database through it cannot connect.",
+      "check": {
+        "kind": "tcp",
+        "target": "aws-0-us-west-2.pooler.supabase.com",
+        "port": 6543,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pooler-sa-east-1",
+      "label": "Database pooler · São Paulo (sa-east-1)",
+      "meaning": "The shared database pooler in sa-east-1 is not accepting connections. Applications that reach their Supabase database through it cannot connect.",
+      "check": {
+        "kind": "tcp",
+        "target": "aws-0-sa-east-1.pooler.supabase.com",
+        "port": 6543,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pooler-eu-west-1",
+      "label": "Database pooler · Ireland (eu-west-1)",
+      "meaning": "The shared database pooler in eu-west-1 is not accepting connections. Applications that reach their Supabase database through it cannot connect.",
+      "check": {
+        "kind": "tcp",
+        "target": "aws-0-eu-west-1.pooler.supabase.com",
+        "port": 6543,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pooler-eu-west-2",
+      "label": "Database pooler · London (eu-west-2)",
+      "meaning": "The shared database pooler in eu-west-2 is not accepting connections. Applications that reach their Supabase database through it cannot connect.",
+      "check": {
+        "kind": "tcp",
+        "target": "aws-0-eu-west-2.pooler.supabase.com",
+        "port": 6543,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pooler-eu-central-1",
+      "label": "Database pooler · Frankfurt (eu-central-1)",
+      "meaning": "The shared database pooler in eu-central-1 is not accepting connections. Applications that reach their Supabase database through it cannot connect.",
+      "check": {
+        "kind": "tcp",
+        "target": "aws-0-eu-central-1.pooler.supabase.com",
+        "port": 6543,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pooler-ap-south-1",
+      "label": "Database pooler · Mumbai (ap-south-1)",
+      "meaning": "The shared database pooler in ap-south-1 is not accepting connections. Applications that reach their Supabase database through it cannot connect.",
+      "check": {
+        "kind": "tcp",
+        "target": "aws-0-ap-south-1.pooler.supabase.com",
+        "port": 6543,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pooler-ap-southeast-1",
+      "label": "Database pooler · Singapore (ap-southeast-1)",
+      "meaning": "The shared database pooler in ap-southeast-1 is not accepting connections. Applications that reach their Supabase database through it cannot connect.",
+      "check": {
+        "kind": "tcp",
+        "target": "aws-0-ap-southeast-1.pooler.supabase.com",
+        "port": 6543,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "pooler-ap-southeast-2",
+      "label": "Database pooler · Sydney (ap-southeast-2)",
+      "meaning": "The shared database pooler in ap-southeast-2 is not accepting connections. Applications that reach their Supabase database through it cannot connect.",
+      "check": {
+        "kind": "tcp",
+        "target": "aws-0-ap-southeast-2.pooler.supabase.com",
+        "port": 6543,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Supabase's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://supabase.com/docs",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Supabase's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://status.supabase.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "npm",
+  "name": "npm",
+  "order": 100,
+  "websiteUrl": "https://www.npmjs.com",
+  "officialStatusUrl": "https://status.npmjs.org",
+  "officialStatusLabel": "npm's official status page",
+  "domains": [
+    "npmjs.org"
+  ],
+  "probes": [
+    {
+      "key": "registry",
+      "label": "Registry ping",
+      "meaning": "The package registry is failing. Installs and CI builds that fetch from npm break.",
+      "check": {
+        "kind": "http",
+        "target": "https://registry.npmjs.org/-/ping",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "package-metadata",
+      "label": "Package metadata",
+      "meaning": "Package metadata lookups are failing. The registry may be up while resolution is broken.",
+      "check": {
+        "kind": "http",
+        "target": "https://registry.npmjs.org/react/latest",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "package-installation",
+      "label": "Package installation",
+      "meaning": "Tarball downloads are failing. Installs break even if metadata resolves.",
+      "check": {
+        "kind": "http",
+        "target": "https://registry.npmjs.org/is-odd/-/is-odd-3.0.1.tgz",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "package-search",
+      "label": "Package search",
+      "meaning": "The registry search API is failing. npm search and website search break.",
+      "check": {
+        "kind": "http",
+        "target": "https://registry.npmjs.org/-/v1/search?text=react&size=1",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "npm's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://status.npmjs.org/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

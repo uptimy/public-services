@@ -1,0 +1,106 @@
+{
+  "slug": "fly-io",
+  "name": "Fly.io",
+  "order": 70,
+  "websiteUrl": "https://fly.io",
+  "officialStatusUrl": "https://status.flyio.net",
+  "officialStatusLabel": "Fly.io's official status page",
+  "domains": [
+    "debug.fly.dev",
+    "flyio.net",
+    "machines.dev"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "fly.io is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://fly.io/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "machines-api",
+      "label": "Machines API",
+      "meaning": "The Machines API is not answering. flyctl deploys, scaling, and restarts fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.machines.dev/v1/apps?org_slug=personal",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "graphql-api",
+      "label": "GraphQL API",
+      "meaning": "The Fly GraphQL API is not answering. flyctl and the dashboard depend on it.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.fly.io/graphql",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "registry",
+      "label": "Image registry",
+      "meaning": "The Fly image registry is not answering its normal authentication challenge. Deploys cannot push images.",
+      "check": {
+        "kind": "http",
+        "target": "https://registry.fly.io/v2/",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "meaning": "The Fly dashboard is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://fly.io/app/sign-in",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "apps",
+      "label": "Apps (debug.fly.dev)",
+      "meaning": "An application hosted on Fly.io is not answering through its Anycast network. Apps on the platform may be unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://debug.fly.dev/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Fly's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://fly.io/docs/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Fly.io's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://status.flyio.net/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

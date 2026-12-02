@@ -1,0 +1,136 @@
+{
+  "slug": "twilio",
+  "name": "Twilio",
+  "order": 170,
+  "websiteUrl": "https://www.twilio.com",
+  "officialStatusUrl": "https://status.twilio.com",
+  "officialStatusLabel": "Twilio's official status page",
+  "domains": [
+    "sendgrid.com",
+    "sendgrid.net"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "twilio.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.twilio.com/en-us",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "api",
+      "label": "REST API",
+      "meaning": "The Twilio API is not answering with its normal authentication response. Message and call requests fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.twilio.com/2010-04-01/Accounts.json",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "console",
+      "label": "Console",
+      "meaning": "The Twilio Console is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://console.twilio.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "sendgrid-api",
+      "label": "SendGrid API",
+      "meaning": "The SendGrid email API is not answering its normal authentication challenge. Transactional email sends fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.sendgrid.com/v3/user/profile",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "verify-api",
+      "label": "Verify API",
+      "meaning": "The Verify API is not answering. One-time passcodes cannot be sent or checked.",
+      "check": {
+        "kind": "http",
+        "target": "https://verify.twilio.com/v2",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "video-api",
+      "label": "Video API",
+      "meaning": "The Video API is not answering. Video rooms cannot be created.",
+      "check": {
+        "kind": "http",
+        "target": "https://video.twilio.com/v1",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "sendgrid-api-eu",
+      "label": "SendGrid API (EU)",
+      "meaning": "The EU SendGrid API is not answering. Email sent through EU subusers fails.",
+      "check": {
+        "kind": "http",
+        "target": "https://api.eu.sendgrid.com/v3/scopes",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "sendgrid-smtp",
+      "label": "SendGrid SMTP",
+      "meaning": "smtp.sendgrid.net is not accepting connections. Email sent over SMTP fails.",
+      "check": {
+        "kind": "tcp",
+        "target": "smtp.sendgrid.net",
+        "port": 587,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Twilio's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://www.twilio.com/docs",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "official-status-feed",
+      "label": "Official status feed",
+      "meaning": "Twilio's status page is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://status.twilio.com/api/v2/status.json",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "slug": "neon",
+  "name": "Neon",
+  "order": 140,
+  "websiteUrl": "https://neon.com",
+  "officialStatusUrl": "https://neonstatus.com",
+  "officialStatusLabel": "Neon's official status page",
+  "domains": [
+    "neon.tech"
+  ],
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "neon.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://neon.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "console-api",
+      "label": "Console API",
+      "meaning": "The Neon API is not answering. Branch creation, the CLI, and integrations fail.",
+      "check": {
+        "kind": "http",
+        "target": "https://console.neon.tech/api/v2/projects",
+        "expectedStatusCode": 401,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "console",
+      "label": "Console",
+      "meaning": "The Neon console is unreachable (it normally redirects to sign-in).",
+      "check": {
+        "kind": "http",
+        "target": "https://console.neon.tech/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "proxy-us-east-1",
+      "label": "Database proxy · N. Virginia (us-east-1)",
+      "meaning": "The Neon database proxy in us-east-1 is not accepting connections. Applications cannot reach their Postgres databases in that region.",
+      "check": {
+        "kind": "tcp",
+        "target": "us-east-1.aws.neon.tech",
+        "port": 5432,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "proxy-us-east-2",
+      "label": "Database proxy · Ohio (us-east-2)",
+      "meaning": "The Neon database proxy in us-east-2 is not accepting connections. Applications cannot reach their Postgres databases in that region.",
+      "check": {
+        "kind": "tcp",
+        "target": "us-east-2.aws.neon.tech",
+        "port": 5432,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "proxy-us-west-2",
+      "label": "Database proxy · Oregon (us-west-2)",
+      "meaning": "The Neon database proxy in us-west-2 is not accepting connections. Applications cannot reach their Postgres databases in that region.",
+      "check": {
+        "kind": "tcp",
+        "target": "us-west-2.aws.neon.tech",
+        "port": 5432,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "proxy-sa-east-1",
+      "label": "Database proxy · São Paulo (sa-east-1)",
+      "meaning": "The Neon database proxy in sa-east-1 is not accepting connections. Applications cannot reach their Postgres databases in that region.",
+      "check": {
+        "kind": "tcp",
+        "target": "sa-east-1.aws.neon.tech",
+        "port": 5432,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "proxy-eu-west-2",
+      "label": "Database proxy · London (eu-west-2)",
+      "meaning": "The Neon database proxy in eu-west-2 is not accepting connections. Applications cannot reach their Postgres databases in that region.",
+      "check": {
+        "kind": "tcp",
+        "target": "eu-west-2.aws.neon.tech",
+        "port": 5432,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "proxy-eu-central-1",
+      "label": "Database proxy · Frankfurt (eu-central-1)",
+      "meaning": "The Neon database proxy in eu-central-1 is not accepting connections. Applications cannot reach their Postgres databases in that region.",
+      "check": {
+        "kind": "tcp",
+        "target": "eu-central-1.aws.neon.tech",
+        "port": 5432,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "proxy-ap-southeast-1",
+      "label": "Database proxy · Singapore (ap-southeast-1)",
+      "meaning": "The Neon database proxy in ap-southeast-1 is not accepting connections. Applications cannot reach their Postgres databases in that region.",
+      "check": {
+        "kind": "tcp",
+        "target": "ap-southeast-1.aws.neon.tech",
+        "port": 5432,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "proxy-ap-southeast-2",
+      "label": "Database proxy · Sydney (ap-southeast-2)",
+      "meaning": "The Neon database proxy in ap-southeast-2 is not accepting connections. Applications cannot reach their Postgres databases in that region.",
+      "check": {
+        "kind": "tcp",
+        "target": "ap-southeast-2.aws.neon.tech",
+        "port": 5432,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Neon's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://neon.com/docs",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300,
+        "excludeRegions": [
+          "Sydney"
+        ]
+      }
+    },
+    {
+      "key": "console-dns",
+      "label": "Console DNS",
+      "meaning": "The console and API hostname is not resolving.",
+      "check": {
+        "kind": "dns",
+        "target": "console.neon.tech",
+        "intervalSeconds": 60
+      }
+    }
+  ]
+}

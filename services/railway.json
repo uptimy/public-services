@@ -1,0 +1,74 @@
+{
+  "slug": "railway",
+  "name": "Railway",
+  "order": 50,
+  "websiteUrl": "https://railway.com",
+  "officialStatusUrl": "https://status.railway.com",
+  "officialStatusLabel": "Railway's official status page",
+  "probes": [
+    {
+      "key": "website",
+      "label": "Website",
+      "meaning": "railway.com is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://railway.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 60
+      }
+    },
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "meaning": "The Railway dashboard is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://railway.com/login",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "backboard",
+      "label": "Platform API health",
+      "meaning": "Railway's own health endpoint for its platform API is failing. Deploys, the dashboard and the CLI are affected.",
+      "check": {
+        "kind": "http",
+        "target": "https://backboard.railway.com/health",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "docs",
+      "label": "Documentation",
+      "meaning": "Railway's documentation is unreachable.",
+      "check": {
+        "kind": "http",
+        "target": "https://docs.railway.com/",
+        "expectedStatusCode": 200,
+        "intervalSeconds": 300
+      }
+    },
+    {
+      "key": "graphql-api",
+      "label": "GraphQL API",
+      "meaning": "Railway's API is not responding at all. The dashboard, CLI, and deploy webhooks depend on it.",
+      "check": {
+        "kind": "http",
+        "target": "https://backboard.railway.com/graphql/v2",
+        "intervalSeconds": 120
+      }
+    },
+    {
+      "key": "dns",
+      "label": "DNS",
+      "meaning": "railway.com is not resolving.",
+      "check": {
+        "kind": "dns",
+        "target": "railway.com",
+        "intervalSeconds": 60
+      }
+    }
+  ]
+}
