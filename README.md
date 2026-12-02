@@ -38,7 +38,7 @@ There's nothing to install: the scripts need only Node 20+.
 
 ## What happens after a merge
 
-Nothing, at first. A merged change waits here until we take it into Uptimy, which pins one commit of this repository. A new service also gets its page text and share cards then.
+Nothing, at first. Merged changes go live with the next [release](https://github.com/uptimy/public-services/releases): Uptimy applies the latest one within six hours. A new service also gets its page text and share cards then.
 
 ## Help & support
 
