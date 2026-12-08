@@ -40,7 +40,6 @@
       "check": {
         "kind": "http",
         "target": "https://api.fly.io/graphql",
-        "expectedStatusCode": 200,
         "intervalSeconds": 120
       }
     },
