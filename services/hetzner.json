@@ -18,10 +18,7 @@
         "kind": "http",
         "target": "https://www.hetzner.com/",
         "expectedStatusCode": 200,
-        "intervalSeconds": 60,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 60
       }
     },
     {
@@ -164,10 +161,7 @@
         "kind": "http",
         "target": "https://docs.hetzner.com/",
         "expectedStatusCode": 200,
-        "intervalSeconds": 300,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 300
       }
     },
     {

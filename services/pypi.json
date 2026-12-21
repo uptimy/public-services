@@ -83,10 +83,7 @@
         "kind": "http",
         "target": "https://status.python.org/api/v2/status.json",
         "expectedStatusCode": 200,
-        "intervalSeconds": 300,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 300
       }
     }
   ]

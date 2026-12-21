@@ -29,10 +29,7 @@
         "kind": "http",
         "target": "https://api.vercel.com/v2/user",
         "expectedStatusCode": 403,
-        "intervalSeconds": 120,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 120
       }
     },
     {
@@ -76,10 +73,7 @@
         "kind": "http",
         "target": "https://www.vercel-status.com/api/v2/status.json",
         "expectedStatusCode": 200,
-        "intervalSeconds": 300,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 300
       }
     }
   ]

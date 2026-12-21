@@ -113,10 +113,7 @@
         "kind": "http",
         "target": "https://status.render.com/api/v2/status.json",
         "expectedStatusCode": 200,
-        "intervalSeconds": 300,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 300
       }
     }
   ]

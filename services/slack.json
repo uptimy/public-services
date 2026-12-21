@@ -49,10 +49,7 @@
       "check": {
         "kind": "http",
         "target": "https://hooks.slack.com/services/",
-        "intervalSeconds": 120,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 120
       }
     },
     {

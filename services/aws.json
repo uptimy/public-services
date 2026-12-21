@@ -18,10 +18,7 @@
         "kind": "http",
         "target": "https://aws.amazon.com/",
         "expectedStatusCode": 200,
-        "intervalSeconds": 60,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 60
       }
     },
     {
@@ -32,10 +29,7 @@
         "kind": "http",
         "target": "https://console.aws.amazon.com/",
         "expectedStatusCode": 200,
-        "intervalSeconds": 60,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 60
       }
     },
     {
