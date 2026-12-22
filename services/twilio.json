@@ -18,10 +18,7 @@
         "kind": "http",
         "target": "https://www.twilio.com/en-us",
         "expectedStatusCode": 200,
-        "intervalSeconds": 60,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 60
       }
     },
     {
@@ -43,10 +40,7 @@
         "kind": "http",
         "target": "https://console.twilio.com/",
         "expectedStatusCode": 200,
-        "intervalSeconds": 120,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 120
       }
     },
     {
@@ -112,10 +106,7 @@
         "kind": "http",
         "target": "https://www.twilio.com/docs",
         "expectedStatusCode": 200,
-        "intervalSeconds": 300,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 300
       }
     },
     {
@@ -126,10 +117,7 @@
         "kind": "http",
         "target": "https://status.twilio.com/api/v2/status.json",
         "expectedStatusCode": 200,
-        "intervalSeconds": 300,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 300
       }
     }
   ]

@@ -43,7 +43,7 @@ One file per service, `services/<slug>.json`:
 | `expectedStatusCode` | Leave it out to accept any answer below 500. A `401` is a fine expectation: it shows the API is up without a key. |
 | `headers` | `Accept` only. |
 | `intervalSeconds` | 60 to 3600, 60 by default. Use 120 for most checks and 300 for pages like documentation. |
-| `excludeRegions` | Regions a vendor refuses our checks from, by name ("Sydney"). |
+| `excludeRegions` | Regions a vendor refuses our checks from, by name ("Singapore"). |
 
 ## What makes a good check
 

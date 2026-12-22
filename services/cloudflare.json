@@ -121,10 +121,7 @@
         "kind": "http",
         "target": "https://www.cloudflarestatus.com/api/v2/status.json",
         "expectedStatusCode": 200,
-        "intervalSeconds": 300,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 300
       }
     }
   ]

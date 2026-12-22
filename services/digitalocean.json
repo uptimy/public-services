@@ -305,10 +305,7 @@
         "kind": "http",
         "target": "https://status.digitalocean.com/api/v2/status.json",
         "expectedStatusCode": 200,
-        "intervalSeconds": 300,
-        "excludeRegions": [
-          "Sydney"
-        ]
+        "intervalSeconds": 300
       }
     }
   ]
